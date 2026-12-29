@@ -13,14 +13,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Extract SAMARTH-github.zip
+        run: |
+          mkdir -p samarth_src
+          unzip -o "SAMARTH-github.zip" -d samarth_src
+          if [ -f "samarth_src/gradlew" ]; then
+            echo "PROJECT_DIR=samarth_src" >> "$GITHUB_ENV"
+          elif [ -f "samarth_src/SAMARTH-github/gradlew" ]; then
+            echo "PROJECT_DIR=samarth_src/SAMARTH-github" >> "$GITHUB_ENV"
+          else
+            echo "PROJECT_DIR=samarth_src" >> "$GITHUB_ENV"
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: "17"
           distribution: "temurin"
-          cache: "gradle"
 
       - name: Build Debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -29,4 +41,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SAMARTH-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk

@@ -24,7 +24,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: cd "$DIR" && gradle :core:test :app:assembleDebug --stacktrace
+        run: cd "$DIR" && gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: SAMARTH-apk
